@@ -3,6 +3,8 @@ Erago にはデフォルトで、いくつかの組み込み Scene が登録さ�
 
 このページでは、組み込みの Scene 内部の処理の流れを解説します。
 
+Note: 処理の流れのフロー図は、[mermaid](https://github.com/knsv/mermaid) を使って作成しています。
+
 ---
 
 **revision v0.3.0**
@@ -107,6 +109,22 @@ callback関数は、命名規則 [scene-name]_[callback-type]_[funcion-name] に
   戻り値としてfalseを返した場合、ユーザーの入力待ちから繰り返します。
 
 
+# loadend
+
+![loadend_flow](images/loadend_flow.png)
+
+
+## loadend_scene()
+
+  この関数は、もし定義されていれば、シーンの最も始めに呼ばれ、
+  シーン全体の処理を置き換えます。
+  この関数内では、必ず次のシーンを指定しなければならないことに注意してください。
+
+## loadend_event_start()
+
+  この関数は、もし定義されていれば、シーンの始めに呼ばれます。
+
+
 # newgame
 
 ![newgame_flow](images/newgame_flow.png)
@@ -128,6 +146,30 @@ callback関数は、命名規則 [scene-name]_[callback-type]_[funcion-name] に
 
   newgameシーンで、保存される全てのデータを初期化した後に呼ばれます。
   ここで、新しくゲームを始める為に必要なデータを設定することを想定しています。
+
+
+# savegame
+
+![savegame_flow](images/savegame_flow.png)
+
+  savegame シーンは特殊なシーンです。
+  他の組み込みシーンとは違い、直接遷移することはできません
+
+## savegame_scene()
+
+  この関数は、もし定義されていれば、シーンの最も始めに呼ばれ、
+  シーン全体の処理を置き換えます。
+  この関数内では、必ず次のシーンを指定しなければならないことに注意してください。
+
+## savegame_event_start()
+
+  この関数は、もし定義されていれば、シーンの始めに呼ばれます。
+
+## savegame_event_before_save()
+
+  データが保存される直前に呼び出されます。
+  ここで、セーブデータのコメントを書き換えることができます。
+  デフォルトでは、 "2006/01/02 15:04:05" の形式で、現在時刻がコメントとして使用されます
 
 
 # shop
@@ -213,13 +255,13 @@ callback関数は、命名規則 [scene-name]_[callback-type]_[funcion-name] に
 
   調教対象のステータスの表示をこの関数で行います。
 
-## ok = train_user_cmd_able(input_num)
+## ok = train_replace_cmd_able(input_num)
 
   選択番号input_numに対応するコマンドが、現在実行可能であるかを
   true/falseで返します。ここで実行可能であったコマンド群が、
   画面に表示され、train_user_cmd()が実行されます。
 
-## train_user_show_other_cmd()
+## train_replace_show_other_cmd()
 
   ユーザー定義のコマンド群の表示をこの関数で行います。
 
@@ -285,5 +327,4 @@ callback関数は、命名規則 [scene-name]_[callback-type]_[funcion-name] に
 ## turnend_event_start()
 
   この関数は、もし定義されていれば、シーンの始めに呼ばれます。
-
-
+  
